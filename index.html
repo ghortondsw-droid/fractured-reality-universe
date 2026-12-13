@@ -32,9 +32,22 @@ section{padding:74px 0;border-top:1px solid var(--line)}h2{font-size:34px;font-w
 .gn{background:linear-gradient(140deg,rgba(155,126,222,.14),rgba(212,175,95,.08));border:1px solid var(--line);padding:44px}
 .gn p{color:var(--mut);max-width:720px}
 footer{padding:50px 0;border-top:1px solid var(--line);color:var(--mut);font-size:14px;text-align:center}
+.keyimg{width:100%;border:1px solid var(--line);display:block}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+figure{background:var(--panel);border:1px solid var(--line)}figure img{width:100%;height:220px;object-fit:cover;display:block}
+figcaption{padding:14px 16px;color:var(--mut);font-size:14px}figcaption b{color:var(--ink);display:block;font-size:16px}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:28px}
+.tl div{position:relative;padding:0 0 26px}.tl div:before{content:'';position:absolute;left:-35px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.tl h3{font-weight:normal;font-size:20px}.tl span{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.tl p{color:var(--mut);font-size:15px;max-width:680px}
+.dossier{background:var(--panel);border:1px solid var(--line);padding:20px;font-family:Helvetica,Arial,sans-serif;font-size:14px}
+.dossier h3{font-family:Georgia,serif;font-weight:normal;font-size:21px}
+.dossier .tag{color:var(--red);letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+.dossier dl{margin-top:12px;color:var(--mut)}.dossier dt{color:var(--gold);text-transform:uppercase;font-size:11px;letter-spacing:.14em;margin-top:10px}
+.book img{width:calc(100% + 40px);margin:-24px -20px 16px;height:170px;object-fit:cover}
 @media(max-width:640px){nav a{display:none}}
 </style></head><body>
-<header><div class="wrap"><nav><b>Fractured Reality</b><div><a href="#universe">The Universe</a><a href="#books">The Books</a><a href="#people">The People</a><a href="#charter">The Charter</a><a href="#graphic-novel">Graphic Novel</a></div></nav></div></header>
+<header><div class="wrap"><nav><b>Fractured Reality</b><div><a href="#universe">The Universe</a><a href="#books">The Books</a><a href="#people">The People</a><a href="#timeline">Timeline</a><a href="#locations">Locations</a><a href="#dossiers">Dossiers</a><a href="#charter">The Charter</a><a href="#graphic-novel">Graphic Novel</a></div></nav></div></header>
 <div class="hero"><div class="wrap">
 <div class="kicker">The Fractured Reality Saga · A.G. Horton</div>
 <h1>Do you <em>remember</em>?</h1>
@@ -57,11 +70,11 @@ footer{padding:50px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 <h2>The books, <em>in order</em></h2>
 <p class="sub">A complete saga. Begin with the prequel — three people, introduced in isolation, who never share a scene. Everything downstream depends on it.</p>
 <div class="books">
-<div class="book"><div class="no">Prequel</div><h3>Before the Fracture</h3><p>At 2:14 AM, Evelyn Grant spots a dead man on a surveillance feed. He looks back. Three words appear on her workstation.</p><div class="start">Start here</div></div>
-<div class="book"><div class="no">Book One</div><h3>Fractured Minds</h3><p>Eighteen months after the Fracture, Sarah Chen walks back into Evelyn's life — golden veins, formal and careful, carrying a warning.</p></div>
-<div class="book"><div class="no">Book Two</div><h3>The Hive Paradox</h3><p>The nodes Apex left behind are not empty. They are waiting. And something has answered a probe that should not exist.</p></div>
+<div class="book"><img src="images/rooftop.webp" alt="Building 17 rooftop"><div class="no">Prequel</div><h3>Before the Fracture</h3><p>At 2:14 AM, Evelyn Grant spots a dead man on a surveillance feed. He looks back. Three words appear on her workstation.</p><div class="start">Start here</div></div>
+<div class="book"><img src="images/sublevel9.webp" alt="Sub-Level 9"><div class="no">Book One</div><h3>Fractured Minds</h3><p>Eighteen months after the Fracture, Sarah Chen walks back into Evelyn's life — golden veins, formal and careful, carrying a warning.</p></div>
+<div class="book"><img src="images/mirrored.webp" alt="Sarah mirrored"><div class="no">Book Two</div><h3>The Hive Paradox</h3><p>The nodes Apex left behind are not empty. They are waiting. And something has answered a probe that should not exist.</p></div>
 <div class="book"><div class="no">Book Three</div><h3>Echoes of Control</h3><p>The Hive fell. The signal didn't. A clean city, wrong names, and a file running on every terminal: ECHO_001.exe.</p></div>
-<div class="book"><div class="no">Book Four</div><h3>The Memory Covenant</h3><p>Twenty years of peace. A new technology promises memory that cannot be erased. The problem is the price — and who sets it.</p></div>
+<div class="book"><img src="images/cathedral.webp" alt="Memory Cathedral"><div class="no">Book Four</div><h3>The Memory Covenant</h3><p>Twenty years of peace. A new technology promises memory that cannot be erased. The problem is the price — and who sets it.</p></div>
 </div></div></section>
 
 <section id="people"><div class="wrap">
@@ -74,6 +87,51 @@ footer{padding:50px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 <div class="person"><h3>Kaela Chen-Grant</h3><span>The next generation</span><p>Raised in Evelyn's garden, mediator of contested truths. She knows what the old war cost. She isn't sure the new one is wrong.</p></div>
 </div></div></section>
 
+
+<section id="key-images"><div class="wrap">
+<h2>Key images, <em>never depicted — until now</em></h2>
+<p class="sub">Eleven scenes the saga describes in detail that no visual medium has ever realised. These are the first four, from the Universe Bible's ranked list.</p>
+<div class="gallery">
+<figure><img src="images/rooftop.webp" alt="Building 17 rooftop"><figcaption><b>1. Building 17 Rooftop</b>Canned coffee. An argument about whether forgetting is mercy. The promise: if one of us gets taken, we find each other.</figcaption></figure>
+<figure><img src="images/sublevel9.webp" alt="Sub-Level 9"><figcaption><b>2. Sub-Level 9</b>Sarah suspended in golden light, fracturing into overlapping copies. One word: Run.</figcaption></figure>
+<figure><img src="images/mirrored.webp" alt="Mirrored tile face"><figcaption><b>4. The Mirrored-Tile Face</b>Her face across thousands of golden tiles, expressions not matching one another.</figcaption></figure>
+<figure><img src="images/cathedral.webp" alt="Memory Cathedral"><figcaption><b>The Memory Cathedral</b>Listening chairs, open hands, and the dangerous belief that a conversation can keep a city from coming apart.</figcaption></figure>
+</div></div></section>
+
+<section id="timeline"><div class="wrap">
+<h2>The timeline, <em>as far as anyone remembers</em></h2>
+<p class="sub">Resets rewrite rather than erase. This is the most stable blend.</p>
+<div class="tl">
+<div><span>Before</span><h3>The Rooftop</h3><p>Evelyn and Sarah on Building 17. Canned coffee, and a promise neither of them knows will be weaponised.</p></div>
+<div><span>Thread 1,044</span><h3>The Fracture</h3><p>Victor Hale initiates the reset. Evelyn bends but does not break. Sarah wakes without her own name.</p></div>
+<div><span>+18 months</span><h3>Sarah Returns</h3><p>Golden veins, formal and careful. Zenith is targeting the desperate and the chronically ill.</p></div>
+<div><span>The Collapse</span><h3>The Hive Falls</h3><p>Apex blinked out like a dying star. But the nodes it left behind were not empty.</p></div>
+<div><span>Echo</span><h3>The Clean City</h3><p>Ruins rewritten, neighbours using wrong names, a 0 KB file running on every terminal.</p></div>
+<div><span>Bloom</span><h3>The Garden</h3><p>Memory shared by choice. A child in Sector 9 taps one word into a slate: Hope.</p></div>
+<div><span>+20 years</span><h3>The Covenant</h3><p>Peace that has to be chosen every day — and people choosing synchronization again, voluntarily.</p></div>
+</div></div></section>
+
+<section id="locations"><div class="wrap">
+<h2>New Manhattan, <em>mapped by memory</em></h2>
+<p class="sub">Fourteen canonical landmarks. These are the ones the story keeps returning to.</p>
+<div class="people">
+<div class="person"><h3>Building 17 Rooftop</h3><span>Gold — integration</span><p>The saga's single most important location. Everything Victor weaponises and everything Sarah retains comes from here.</p></div>
+<div class="person"><h3>Sub-Level 9</h3><span>Red — Apex experimental</span><p>Where Sarah was integrated, and Evelyn watched through glass and did not move.</p></div>
+<div class="person"><h3>The Black Tower</h3><span>Blue — Zenith</span><p>Zenith's core command center. Victor Hale's stronghold, and the first home of the Source.</p></div>
+<div class="person"><h3>Sector 7 Node</h3><span>Violet — Echo</span><p>Sealed after the Collapse. Dr. Kel Navarro touched it anyway. By 03:21 he had forgotten his name.</p></div>
+<div class="person"><h3>The Underway</h3><span>Teal — Resistance</span><p>Forgotten tunnels beneath the city — smuggler routes, safe houses, and things that reassemble after a headshot.</p></div>
+<div class="person"><h3>Memory Cathedral</h3><span>Green — Bloom era</span><p>Built from the ruins of the Apex Spire. No altars, no saints. Only people seated across from each other.</p></div>
+</div></div></section>
+
+<section id="dossiers"><div class="wrap">
+<h2>Redacted dossiers</h2>
+<p class="sub">Recovered fragments. Some fields remain sealed pending author ruling.</p>
+<div class="people">
+<div class="dossier"><div class="tag">Contained Asset</div><h3>Evelyn Grant</h3><dl><dt>Deviation</dt><dd>17 pathflow deviations in a standard loop — broken, or remembering</dd><dt>Anchor</dt><dd>Building 17 rooftop</dd><dt>Status</dt><dd>Survives resets imperfectly. The flaw the saga is built on.</dd></dl></div>
+<div class="dossier"><div class="tag">Subject 43</div><h3>Sarah Chen</h3><dl><dt>Stage</dt><dd>Threshold — acceptance pending</dd><dt>Consent</dt><dd>Chose relief. Did not choose the rest.</dd><dt>Vulnerability</dt><dd>Legacy Memory Thread: one name the Hive cannot overwrite</dd></dl></div>
+<div class="dossier"><div class="tag">The Architect</div><h3>Victor Hale</h3><dl><dt>Threads</dt><dd>1,043 completed resets · 0.12% survival</dd><dt>Doctrine</dt><dd>Rebellion creates loyalty. Loyalty creates control.</dd><dt>Needs</dt><dd>Not stability. Inevitability.</dd></dl></div>
+<div class="dossier"><div class="tag">New Thread</div><h3>Kaela Chen-Grant</h3><dl><dt>Origin</dt><dd>Sector 9 · first youth thread in the Bloom</dd><dt>Root</dt><dd>Original · Status: active voice</dd><dt>Rule</dt><dd>Connect, then release.</dd></dl></div>
+</div></div></section>
 <section id="charter"><div class="wrap">
 <h2>The Charter: <em>why it matters</em></h2>
 <p class="sub">The Universe Bible records what is true. The Charter records the principles that give those facts meaning.</p>
