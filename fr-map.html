@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map of New Manhattan | The Fractured Reality Saga</title>
+<meta name="description" content="Interactive map of New Manhattan in A.G. Horton's Fractured Reality Saga — Building 17, Sub-Level 9, the Black Tower, Sector 7, the Memory Cathedral.">
+<style>
+:root{--bg:#0b0e13;--panel:#12161f;--ink:#e8e4d8;--mut:#9aa3b2;--gold:#d4af5f;--teal:#4fd1c5;--violet:#9b7ede;--red:#e05a4e;--blue:#5b8dd9;--green:#7bc47f;--line:#232a38}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font-family:Georgia,serif;line-height:1.6}
+.wrap{max-width:1160px;margin:auto;padding:0 22px}header{border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;padding:14px 0;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+nav b{color:var(--gold)}nav a{color:var(--mut);text-decoration:none}
+h1{font-size:clamp(32px,5vw,52px);font-weight:normal;margin:44px 0 8px}h1 em{color:var(--gold)}
+.sub{color:var(--mut);max-width:720px;margin-bottom:26px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filters button{background:var(--panel);color:var(--mut);border:1px solid var(--line);padding:9px 16px;cursor:pointer;font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.filters button.on{color:#0b0e13;background:var(--gold);border-color:var(--gold)}
+.layout{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;padding-bottom:70px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}}
+.mapbox{background:radial-gradient(600px 400px at 60% 30%,#141b28,#0d1119);border:1px solid var(--line);position:relative}
+svg{width:100%;height:auto;display:block}
+.pin{cursor:pointer}.pin circle{stroke:#0b0e13;stroke-width:2}.pin text{fill:var(--ink);font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.06em}
+.pin.dim{opacity:.14}.pin:hover circle{r:11}
+.panel{background:var(--panel);border:1px solid var(--line);padding:26px;align-self:start;position:sticky;top:20px}
+.panel .tag{font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.panel h2{font-weight:normal;font-size:28px;margin:8px 0}.panel p{color:var(--mut);font-size:15px}
+.panel .book{margin-top:16px;color:var(--gold);font-style:italic;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-family:Helvetica,Arial,sans-serif;font-size:12px;margin:14px 0 30px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.note{color:var(--mut);font-size:13px;font-style:italic;padding-bottom:50px}
+</style></head><body>
+<header><div class="wrap"><nav><b>Fractured Reality</b><a href="index.html">← Back to the Universe</a></nav></div></header>
+<div class="wrap">
+<h1>New Manhattan, <em>mapped by memory</em></h1>
+<p class="sub">Fourteen canonical landmarks, colour-coded by era. Filter by age of the city, click a landmark to open its file. Geography is the most stable blend — resets rewrite rather than erase.</p>
+<div class="filters" id="filters"></div>
+<div class="layout">
+<div class="mapbox"><svg viewBox="0 0 800 560" id="map" role="img" aria-label="Map of New Manhattan">
+<defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1a2130" stroke-width="1"/></pattern></defs>
+<rect width="800" height="560" fill="url(#grid)"/>
+<path d="M0,430 C180,390 260,470 430,440 C600,410 690,470 800,430 L800,560 L0,560Z" fill="#0e1a24"/>
+<text x="640" y="520" fill="#3d5a73" font-family="Helvetica" font-size="13" letter-spacing="3">THE RIVER</text>
+<path d="M120,90 L680,90 L720,400 L90,400Z" fill="none" stroke="#232a38" stroke-dasharray="5 6"/>
+<text x="120" y="74" fill="#9aa3b2" font-family="Helvetica" font-size="12" letter-spacing="3">SECTOR RING</text>
+<path d="M150,470 C300,360 420,380 560,300 C640,255 700,270 760,220" fill="none" stroke="#4fd1c5" stroke-width="2" stroke-dasharray="2 7" opacity=".7"/>
+<text x="170" y="492" fill="#4fd1c5" font-family="Helvetica" font-size="11" letter-spacing="2">THE UNDERWAY</text>
+<g id="pins"></g>
+</svg></div>
+<aside class="panel" id="panel"></aside>
+</div>
+<div class="legend">
+<span><i style="background:#5b8dd9"></i>Zenith</span><span><i style="background:#e05a4e"></i>Apex experimental</span>
+<span><i style="background:#d4af5f"></i>Integration</span><span><i style="background:#4fd1c5"></i>Resistance</span>
+<span><i style="background:#9b7ede"></i>Echo</span><span><i style="background:#7bc47f"></i>Bloom era</span>
+</div>
+<p class="note">Sector placement is the current working geography. In this universe, adopting a map fixes it as canon — so consider this one a proposal, drawn in pencil.</p>
+</div>
+<script>
+const C={zenith:'#5b8dd9',apex:'#e05a4e',gold:'#d4af5f',res:'#4fd1c5',echo:'#9b7ede',bloom:'#7bc47f'};
+const L=[
+{n:'Building 17 Rooftop',x:330,y:180,c:'gold',era:'All eras',d:'Canned coffee, an argument about whether forgetting is mercy, and a promise: if one of us gets taken, we find each other. Three books return here. Everything Victor weaponises and everything Sarah retains comes from this rooftop.',b:'Prequel · Fractured Minds · The Hive Paradox'},
+{n:'Sub-Level 9',x:470,y:250,c:'apex',era:'Apex',d:'Where Sarah was integrated — suspended in golden light, fracturing into overlapping copies, managing one word: Run. Evelyn watched through glass and did not move.',b:'Fractured Minds, Chapter 1'},
+{n:'The Black Tower',x:560,y:140,c:'zenith',era:'Apex',d:'Zenith Corp\'s core command center and Victor Hale\'s stronghold. It housed the first version of the Source before it became untethered.',b:'Fractured Minds'},
+{n:'Sector B Surveillance',x:210,y:150,c:'zenith',era:'Apex',d:'At 2:14 AM a dead man moves against pathflow and looks directly at a concealed camera. Three words appear on Evelyn\'s workstation: DO YOU REMEMBER?',b:'Before the Fracture, Chapter 1'},
+{n:'District 17 Market',x:250,y:330,c:'res',era:'Resistance',d:'The underground market where Harper brings Evelyn footage from Zenith\'s Omega Complex — accelerated integration, three weeks to citywide.',b:'Fractured Minds, Prologue'},
+{n:'Sable\'s Shop',x:360,y:350,c:'res',era:'Resistance',d:'A fortified cybernetics shop with smuggler tunnels beneath it. Where Sarah walks back into Evelyn\'s life, golden veins visible, formal and careful.',b:'Fractured Minds, Chapter 3'},
+{n:'Sector 7 Node',x:640,y:300,c:'echo',era:'Echo',d:'Sealed after the Collapse behind three layers of dead encryption. Dr. Kel Navarro accessed it at 03:19 searching for answers. By 03:21 he had forgotten his name.',b:'The Hive Paradox, Prologue'},
+{n:'Sector 12 Hive',x:150,y:250,c:'apex',era:'Hive',d:'An experimental convergence point where Apex began merging with physical infrastructure. Sarah\'s abilities first began accelerating here.',b:'The Hive Paradox'},
+{n:'The Clean City Bridge',x:520,y:370,c:'echo',era:'Echo',d:'A skyline with no Hive towers in any record — not repaired, not rebuilt. Rewritten. Evelyn remembers standing in their shadow anyway.',b:'Echoes of Control, Chapter 1'},
+{n:'Sector 9 Ruins',x:120,y:420,c:'bloom',era:'Bloom',d:'Broken buildings, no full power, a strange kind of peace. A child with chalk and a slate her mother told her never to touch taps one word: Hope.',b:'Echoes of Control, Chapter 47'},
+{n:'Memory Cathedral',x:450,y:110,c:'bloom',era:'Covenant',d:'Built from the ruins of the Apex Spire. Listening chairs, open hands, no altars and no saints — only the dangerous belief that a conversation can keep a city from coming apart.',b:'The Memory Covenant, Prologue'},
+{n:'Evelyn\'s Garden',x:390,y:80,c:'bloom',era:'Covenant',d:'Soil that held tear gas, then ash, then nothing. She planted what she could not see grow.',b:'The Memory Covenant'},
+{n:'Relay Station',x:690,y:180,c:'res',era:'Resistance',d:'Where Sarah said goodbye at dawn and walked into the grey light — and where her last message was sent. Do not follow me.',b:'Fractured Minds'},
+{n:'Blackwood Estate',x:620,y:70,c:'zenith',era:'Apex',d:'The saga\'s only opulent setting. Evelyn infiltrates a Zenith gala on stolen credentials and hears Victor describe Apex as evolution rather than control.',b:'Fractured Minds, Chapter 1'}
+];
+const eras=['All eras','Apex','Hive','Resistance','Echo','Bloom','Covenant'];
+const pins=document.getElementById('pins'),panel=document.getElementById('panel'),filters=document.getElementById('filters');
+function show(l){panel.innerHTML=`<div class="tag" style="color:${C[l.c]}">${l.era}</div><h2>${l.n}</h2><p>${l.d}</p><div class="book">${l.b}</div>`}
+L.forEach((l,i)=>{const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pin');g.dataset.era=l.era;
+g.innerHTML=`<circle cx="${l.x}" cy="${l.y}" r="8" fill="${C[l.c]}"/><text x="${l.x+14}" y="${l.y+4}">${l.n}</text>`;
+g.onclick=()=>show(l);pins.appendChild(g)});
+eras.forEach((e,i)=>{const b=document.createElement('button');b.textContent=e;if(!i)b.className='on';
+b.onclick=()=>{document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('.pin').forEach(p=>p.classList.toggle('dim',e!=='All eras'&&p.dataset.era!==e&&p.dataset.era!=='All eras'))};
+filters.appendChild(b)});
+show(L[0]);
+</script></body></html>
