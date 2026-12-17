@@ -216,7 +216,7 @@ irender();
 <script>
 function victorVerdict(accepted){document.getElementById('victorbox').innerHTML=accepted?'<p><b>You accepted relief.</b> Victor calls that evolution. Evelyn would ask what it cost.</p><p><a class="cta" href="#books">Read Before the Fracture</a></p>':'<p><b>You refused.</b> Then remember something true — and guard the name the Hive cannot overwrite.</p><p><a class="cta" href="#books">Read Before the Fracture</a></p>';}
 </script>
-<footer><div class="wrap">The Fractured Reality Saga © A.G. Horton · Memory isn't what we preserve. It's what we choose to grow.</div></footer>
+ 
 
 <section id="subject43"><div class="wrap"><h2>Subject 43: Sarah Chen</h2><p>If you could erase a painful memory, would you?</p>
 <button class="cta" onclick="document.getElementById('s43').style.display='block'">Yes, erase it</button>
@@ -226,4 +226,4 @@ function victorVerdict(accepted){document.getElementById('victorbox').innerHTML=
 <button class="cta" onclick="document.getElementById('sarahstate').innerHTML='<h3>Sarah after Hive</h3><p>Golden veins, formal and careful. Integration offered relief and belonging. What she stood to lose: herself, choice, Evelyn. She chose relief. Did not choose the rest.</p>'">After Hive</button>
 <div id="sarahstate"><p>Tap Before or After.</p></div>
 <p><em>Why she said yes: relief is real. That is Victor\'s power.</em></p><a class="cta" href="#books">Read Fractured Minds</a></div></div></section>
-</body></html>
+<section id="garden"><div class="wrap"><h2>Kaela's Garden</h2><p>Plant a memory privately. It stays on your device. Nothing published.</p><input id="mem" placeholder="Something true you remember" style="width:80%;padding:12px"><button class="cta" onclick="localStorage.setItem('kaelaMemory',document.getElementById('mem').value);document.getElementById('planted').textContent='Planted. Memory is not what we preserve. It is what we choose to grow.'">Plant it</button><p id="planted"></p></div></section><footer><div class="wrap">The Fractured Reality Saga © A.G. Horton · Memory isn't what we preserve. It's what we choose to grow.</div></footer></body></html>
