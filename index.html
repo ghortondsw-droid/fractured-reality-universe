@@ -199,6 +199,6 @@ function irender(){if(ii>=INC.length){ib.innerHTML='<p><a class="cta" href="#boo
 ib.innerHTML='<p>'+INC[ii][0]+'</p>'+INC[ii][1].map(a=>'<button class="cta" style="margin:.3rem" onclick="ii++;irender()">'+a+'</button>').join('')}
 irender();
 // spoiler setting
-const sp=document.createElement('section');sp.innerHTML='<div class="wrap"><h2>Spoiler setting</h2><label>Last book finished: <select onchange="alert(this.value==0?'New to saga: lore guarded':'Unlocked through book '+this.value)"><option value="0">New to the saga</option><option>Before the Fracture</option><option>Fractured Minds</option><option>The Hive Paradox</option><option>Echoes of Control</option><option>The Memory Covenant</option></select></label></div>';document.body.appendChild(sp);
+const sp=document.createElement('section');sp.innerHTML='<div class="wrap"><h2>Spoiler setting</h2><label>Last book finished: <select onchange="alert(this.value==0?\'New to saga: lore guarded\':\'Unlocked through book \'+this.value)"><option value="0">New to the saga</option><option>Before the Fracture</option><option>Fractured Minds</option><option>The Hive Paradox</option><option>Echoes of Control</option><option>The Memory Covenant</option></select></label></div>';document.body.appendChild(sp);
 </script>
 </body></html>
